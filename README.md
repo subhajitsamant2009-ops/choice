@@ -1,172 +1,121 @@
-# 🏏 Cricket Scorer
+# 🥗 NutriFit — Nutrition & Exercise App
 
-A live, mobile-friendly cricket scoring web app — tracks **runs, overs, sixes, fours, wickets and extras** across both innings with a real-time target/RRR chase display.
+A clean, responsive, mobile-first web app for tracking nutrition, logging meals, monitoring hydration, calculating BMI, and following exercise plans tailored to different fitness levels.
 
-**[▶ Live Demo](https://YOUR-USERNAME.github.io/cricket-scorer)**
-
----
-
-## Features
-
-- Score runs (0–6) with a single tap
-- Wide and No Ball extras (don't consume a legal delivery)
-- Wicket tracking with all-out detection
-- Per-over ball-by-ball tracker (colour-coded dots)
-- Live CRR and 2nd-innings RRR / balls remaining
-- Ball-by-ball commentary log
-- Undo last entry (or Ctrl+Z)
-- Match result overlay
-- Keyboard shortcuts: `0–6` for runs, `W` for wicket, `Ctrl+Z` to undo
-- Works offline after first load (pure HTML/CSS/JS, no server needed)
+**No frameworks. No build tools. No dependencies to install.** Open `index.html` and it works.
 
 ---
 
-## Project Structure
+## ✨ Features
+
+| Page | What it does |
+|---|---|
+| 🥗 **Nutrition** | Search 20+ foods, adjust serving size, view macros + 7 micronutrient bars |
+| 📋 **Meal Log** | Log foods from the nutrition page or add custom entries; daily calorie/protein/carb totals |
+| 💧 **Water** | 8-glass hydration tracker with visual cups and motivational messages |
+| ⚖️ **BMI** | Weight + height + age + gender → BMI score, category, colour-coded scale, and advice |
+| 🏃 **Exercise** | 6 profiles (Beginner, Intermediate, Advanced, Senior 60+, Kids 6–14, Prenatal) each with 7 exercises + a 7-day weekly plan |
+
+---
+
+## 🗂️ Project Structure
 
 ```
-cricket-scorer/
-├── index.html          # App shell & markup
-├── css/
-│   └── style.css       # All styling
-├── js/
-│   └── scorer.js       # All game logic
-├── favicon.svg
-├── .github/
-│   └── workflows/
-│       └── deploy.yml  # Auto-deploy to GitHub Pages
-└── README.md
-```
-
----
-
-## 🚀 How to Put This on GitHub & Deploy (Step-by-Step)
-
-### Prerequisites
-
-- A free [GitHub account](https://github.com)
-- [Git installed](https://git-scm.com/downloads) on your computer
-- A code editor (e.g. [VS Code](https://code.visualstudio.com))
-
----
-
-### Step 1 — Download the project files
-
-Download or copy all project files into a folder on your computer named `cricket-scorer`.
-
-Your folder should look like this:
-```
-cricket-scorer/
-├── index.html
-├── favicon.svg
+nutrifit/
+├── index.html          ← App shell and all page markup
 ├── README.md
-├── css/style.css
-├── js/scorer.js
-└── .github/workflows/deploy.yml
+├── css/
+│   ├── tokens.css      ← Design tokens + dark mode variables
+│   ├── layout.css      ← App shell, topbar, bottom nav, pages
+│   ├── components.css  ← Shared: cards, buttons, inputs, pills, tips
+│   ├── nutrition.css   ← Food grid, macro boxes, micro bars
+│   ├── log.css         ← Meal log entries, daily summary
+│   ├── water.css       ← Water cups visual, tracker
+│   ├── bmi.css         ← BMI form, scale bar, result card
+│   └── exercise.css    ← Profile tabs, exercise cards, weekly plan
+└── js/
+    ├── data.js         ← All foods, micros, profiles, exercises, weekly plans
+    ├── theme.js        ← Dark / light mode toggle
+    ├── nav.js          ← Bottom navigation page switching
+    ├── nutrition.js    ← Food search, serving slider, nutrient panel
+    ├── log.js          ← Meal log add / delete / totals
+    ├── water.js        ← Water cup tracker
+    ├── bmi.js          ← BMI calculation and result rendering
+    ├── exercise.js     ← Profile tabs + exercise card rendering
+    └── main.js         ← DOMContentLoaded initialiser
 ```
 
 ---
 
-### Step 2 — Create a GitHub repository
-
-1. Go to [github.com](https://github.com) and sign in.
-2. Click the **+** button (top-right) → **New repository**.
-3. Name it `cricket-scorer`.
-4. Leave it **Public**.
-5. Do **NOT** tick "Add a README" (you already have one).
-6. Click **Create repository**.
-
----
-
-### Step 3 — Push your files to GitHub
-
-Open your terminal (Command Prompt / Terminal app) and run these commands **one by one**:
+## 🚀 Getting Started (Local)
 
 ```bash
-# 1. Go into your project folder
-cd cricket-scorer
+# 1. Clone the repository
+git clone https://github.com/YOUR_USERNAME/nutrifit.git
 
-# 2. Initialise Git
-git init
-
-# 3. Stage all files
-git add .
-
-# 4. Make the first commit
-git commit -m "Initial commit – Cricket Scorer app"
-
-# 5. Connect to your GitHub repo  (replace YOUR-USERNAME)
-git remote add origin https://github.com/YOUR-USERNAME/cricket-scorer.git
-
-# 6. Push to GitHub
-git branch -M main
-git push -u origin main
+# 2. Open the app — no server needed
+cd nutrifit
+open index.html        # macOS
+# or double-click index.html in File Explorer (Windows/Linux)
 ```
 
-> **Tip:** If Git asks for your GitHub password, use a [Personal Access Token](https://github.com/settings/tokens) instead (GitHub no longer accepts plain passwords).
+> **Tip:** For the best development experience, use the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) VS Code extension so the browser auto-reloads on save.
 
 ---
 
-### Step 4 — Enable GitHub Pages (auto-deploy)
+## 🌐 Deploy to GitHub Pages (free hosting)
 
-The repo includes `.github/workflows/deploy.yml` which deploys automatically on every push.
+### Option A — GitHub UI (easiest)
 
-You just need to activate GitHub Pages once:
-
-1. Go to your repo on GitHub.
-2. Click **Settings** → **Pages** (left sidebar).
-3. Under **Source**, select **GitHub Actions**.
+1. Push this folder to a GitHub repository.
+2. Go to **Settings → Pages**.
+3. Under **Branch**, select `main` and folder `/root`.
 4. Click **Save**.
+5. Your app is live at `https://YOUR_USERNAME.github.io/nutrifit/` in ~1 minute.
 
-That's it! The next push will trigger the workflow and publish your app.
-
----
-
-### Step 5 — View your live app
-
-After the workflow finishes (usually < 1 minute):
-
-```
-https://YOUR-USERNAME.github.io/cricket-scorer
-```
-
-You can find the URL in **Settings → Pages**.
-
----
-
-### Step 6 — Making changes later
-
-Whenever you edit any file:
+### Option B — Command line
 
 ```bash
+# Initialise git and push
+git init
 git add .
-git commit -m "Describe what you changed"
-git push
-```
+git commit -m "Initial commit — NutriFit app"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/nutrifit.git
+git push -u origin main
 
-GitHub Actions will automatically redeploy.
-
----
-
-## Running Locally (No Server Needed)
-
-Just open `index.html` in any browser — it works without a web server.
-
-```bash
-# Or use VS Code's Live Server extension for hot-reload during development
+# Then enable Pages in the repo Settings → Pages → Branch: main / root
 ```
 
 ---
 
-## Keyboard Shortcuts
+## 🎨 Customisation
 
-| Key | Action |
-|-----|--------|
-| `0` – `6` | Score that many runs |
-| `W` | Add a wicket |
-| `Ctrl+Z` / `Cmd+Z` | Undo last entry |
+### Adding a new food
+Open `js/data.js` and add an entry to the `FOODS` array:
+```js
+{
+  id: "mango", label: "Mango", icon: "🥭",
+  cal: 60, pro: 0.8, fat: 0.4, carb: 15,
+  fiber: 1.6, sugar: 13.7, sodium: 1, vit_c: 36.4, potassium: 168,
+  iron: 0.2, calcium: 11
+}
+```
+
+### Changing colours
+All colours are CSS custom properties in `css/tokens.css`. Change `--green`, `--blue`, etc. to retheme the whole app instantly.
+
+### Dark mode default
+In `js/theme.js`, set `let dark = true;` and change the initial `data-theme` attribute on `<html>` in `index.html` to `data-theme="dark"`.
 
 ---
 
-## License
+## 📱 Browser Support
 
-MIT — free to use, modify and share.
+Works in all modern browsers: Chrome, Firefox, Safari, Edge. No polyfills needed.
+
+---
+
+## 📄 Licence
+
+MIT — free to use, modify, and distribute.
